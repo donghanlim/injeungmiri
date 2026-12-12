@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인증미리 | 우리 농가의 GAP 신청 준비</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#236345;--deep:#153f2d;--mint:#eaf5eb;--lime:#d9ef9b;--bg:#f5f7f3;--text:#23392d;--muted:#738077;--line:#dfe7df;--orange:#b95b19;--warn:#fff5e8;--white:#fff}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:15px;line-height:1.65;word-break:keep-all}
+button,input,textarea{font:inherit}
+button{cursor:pointer;transition:.18s}
+button:hover:not(:disabled){filter:brightness(.95);transform:translateY(-1px)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8abc74;outline-offset:3px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{letter-spacing:-.8px}
+h2{font-size:25px}
+h3{font-size:19px}
+small,.muted{color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+.shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
+.sidebar{background:white;border-right:1px solid var(--line);padding:30px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;padding:0 9px 35px;font-size:24px;font-weight:900;letter-spacing:-1.5px;color:var(--deep)}
+.logo{width:40px;height:40px;border-radius:14px;background:var(--green);display:grid;place-items:center;flex-shrink:0}
+.logo svg{width:29px;height:29px}
+.navlabel{padding:12px;font-size:11px;letter-spacing:1px;color:#8b9b8e;font-weight:700}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:none;border-radius:12px;color:#67766c;padding:14px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.nav button.active{background:#e9f4e9;color:var(--green);font-weight:800}
+.navicon{width:22px;font-size:19px;text-align:center}
+.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:20px 9px 0}
+.sidebottom p{font-size:12px;color:var(--muted);margin:10px 0}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:var(--mint);color:var(--green);font-size:12px;font-weight:700}
+.tag.warn{background:var(--warn);color:var(--orange)}
+.tag.gray{background:#eff1ef;color:#718074}
+.main{min-width:0}
+.top{min-height:74px;padding:16px 5%;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-size:15px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid transparent;padding:11px 19px;border-radius:10px;background:var(--green);color:white;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.55}
+.btn.outline{background:white;border-color:#d6e1d7;color:var(--green)}
+.btn.soft{background:var(--mint);color:var(--green)}
+.btn.light{background:var(--lime);color:var(--deep)}
+.btn.tiny{font-size:12px;padding:8px 12px}
+.btn.danger{background:#fff3ef;color:#ac4730}
+.content{max-width:1240px;margin:auto;padding:30px 5% 70px}
+.page{display:none}
+.page.active{display:block;animation:enter .25s ease}
+@keyframes enter{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(120deg,#15432e 0%,#286b43 100%);border-radius:24px;position:relative;overflow:hidden;color:white;padding:48px 42px;min-height:275px;display:flex;align-items:center}
+.hero-text{position:relative;z-index:2;max-width:65%}
+.hero h1{font-size:clamp(28px,3.2vw,42px);line-height:1.35;font-weight:800;margin:13px 0}
+.hero p{color:#d8eadc;font-size:15px;line-height:1.8;margin-bottom:24px}
+.hero-label{color:#d9ef9b;font-size:12px;letter-spacing:1.3px;font-weight:800}
+.landscape{position:absolute;right:0;bottom:0;width:55%;height:100%;pointer-events:none}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 16px;flex-wrap:wrap}
+.section-head h2{font-size:21px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.feature{padding:28px;position:relative}
+.feature p{font-size:14px;color:var(--muted);margin:8px 0 21px}
+.feature h3{font-size:21px}
+.feature-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#edf6e8;font-size:26px;margin-bottom:16px;color:var(--green)}
+.feature-icon svg{width:29px;height:29px}
+.feature-number{position:absolute;right:25px;top:25px;color:#b9cbbc;font-size:13px;font-weight:800}
+.demo{margin-top:18px;padding:22px 25px;background:#e8f1de;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.demo p{font-size:13px;color:#597251;margin-top:5px}
+.steps{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:22px 25px}
+.step{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+.step i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--green);font-size:13px}
+.arrow{color:#aec4b0}
+.page-head{margin:0 0 23px}
+.page-head p{color:var(--muted);margin-top:6px;font-size:14px}
+.eyebrow{font-size:12px;color:var(--green);font-weight:800;letter-spacing:1px;margin-bottom:5px}
+.notice{padding:15px 18px;background:#eaf3e9;border:1px solid #d6e7d4;border-radius:12px;color:#426847;font-size:13px;margin:16px 0;overflow-wrap:anywhere}
+.notice.warn{background:var(--warn);border-color:#f5dfc0;color:#99551d}
+.guide-item{display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.guide-item:last-child{border-bottom:none}
+.guide-item .n{display:grid;place-items:center;width:34px;height:34px;background:var(--mint);border-radius:10px;color:var(--green);font-weight:800;flex-shrink:0}
+.guide-item p{color:var(--muted);font-size:14px;margin-top:4px}
+.download-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:16px 0}
+.download-row:last-child{border-bottom:0}
+.download-row p{font-size:13px;color:var(--muted)}
+.progress-card{display:flex;align-items:center;gap:25px;margin-bottom:18px}
+.progress-count{font-size:33px;line-height:1.3;white-space:nowrap;font-weight:900;color:var(--green)}
+.progress-count span{font-size:20px;color:#93a994}
+.grow{flex:1;min-width:0}
+.bar{height:9px;background:#edf1eb;border-radius:10px;overflow:hidden;margin:10px 0}
+.bar-inner{height:100%;width:0;background:#4b9760;border-radius:10px;transition:width .25s}
+.drop{border:1.8px dashed #b5cbb6;background:#f8fbf6;border-radius:14px;padding:23px 12px;text-align:center;min-height:175px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;margin:17px 0}
+.drop.drag{background:#e4f3d7;border-color:var(--green)}
+.upload-icon{font-size:29px;color:#67936b;line-height:1.1}
+.file-name{font-size:13px;color:var(--green);overflow-wrap:anywhere;word-break:break-all}
+.between{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.issue-list{font-size:13px;color:var(--orange);padding:12px;background:var(--warn);border-radius:10px;margin-bottom:12px}
+.issue-list.good{background:var(--mint);color:var(--green)}
+.issue-list.empty{color:var(--muted);background:#f6f7f6}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+summary{cursor:pointer;font-weight:700;color:var(--green);font-size:14px}
+.field{display:flex;flex-direction:column;gap:5px;margin-top:14px}
+.field label{font-size:13px;font-weight:700}
+.field input,.field textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #d7e2d8;border-radius:9px;background:#fff;color:var(--text);font-size:14px}
+.field textarea{min-height:70px;resize:vertical}
+.field .invalid{border-color:#df995f;background:#fffaf4}
+.field .error{font-size:12px;color:var(--orange)}
+.field .error:empty{display:none}
+.compare{margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#f5f8f3;font-weight:700;color:#617768}
+.table-wrap{overflow:auto;margin-top:15px}
+.ok{color:var(--green);font-weight:700}
+.bad{color:var(--orange);font-weight:700}
+.bottom-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
+.preview-paper{max-width:820px;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,5vw,55px);margin:0 auto 22px;box-shadow:0 5px 22px #173d2607}
+.preview-paper h2{text-align:center;font-size:24px;margin:20px 0}
+.preview-paper h3{margin:25px 0 12px;font-size:17px}
+.preview-paper td{white-space:pre-wrap}
+.preview-paper th{width:31%}
+.preview-paper th,.preview-paper td{border:1px solid #b9c7ba}
+.paper-note{font-size:12px;text-align:center;color:#78877a;margin:20px 0}
+.signature{text-align:right;margin:35px 0 10px}
+.foot{margin-top:45px;text-align:center;font-size:12px;color:#89988c}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#183f2b;color:#fff;z-index:100;padding:14px 24px;border-radius:13px;box-shadow:0 5px 24px #0002;font-size:14px;max-width:90%;width:max-content;overflow-wrap:anywhere}
+a{color:var(--green);font-weight:700}
+@media(max-width:900px){
+.shell{display:block}
+.sidebar{height:auto;position:relative;padding:15px 4% 10px;border-right:0;border-bottom:1px solid var(--line)}
+.brand{padding:0 0 13px;font-size:22px}
+.logo{width:34px;height:34px}
+.nav{flex-direction:row;overflow:auto;gap:4px}
+.nav button{padding:10px 12px;font-size:13px;flex-shrink:0}
+.sidebottom,.navlabel,.navicon{display:none}
+.top{padding:12px 4%;min-height:auto}
+.content{padding:24px 4% 50px}
+.hero{padding:35px 28px}
+.hero-text{max-width:78%}
+.landscape{opacity:.75}
+}
+@media(max-width:650px){
+.grid2,.grid3{grid-template-columns:1fr;gap:13px}
+.card{padding:19px}
+.hero{padding:29px 23px;min-height:300px}
+.hero-text{max-width:100%}
+.hero h1{font-size:28px}
+.hero p{font-size:14px;max-width:90%}
+.landscape{opacity:.32;width:90%}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.arrow{display:none}
+.step{font-size:13px}
+.progress-card{gap:15px;flex-wrap:wrap}
+.progress-card .grow{min-width:145px}
+.top b{font-size:13px}
+h2{font-size:23px}
+.btn{padding:10px 14px;font-size:13px}
+th,td{font-size:12px;padding:10px 8px}
+.compare table{min-width:455px}
+}
+@media print{
+@page{size:A4;margin:16mm}
+body,.shell,.main,.content{display:block!important;background:white!important;padding:0!important;margin:0!important}
+body:not(.print-ready) .shell{display:none!important}
+body:not(.print-ready)::before{content:"서류 점검을 완료한 뒤 미리보기에서 인쇄해 주세요."}
+.sidebar,.top,.foot,.toast,.no-print,.page:not(#preview){display:none!important}
+#preview{display:block!important}
+.preview-paper{border:none;box-shadow:none;padding:0;margin:0;max-width:none;break-after:page}
+.preview-paper:last-child{break-after:auto}
+.preview-paper h2{font-size:19pt}
+.preview-paper h3{font-size:12pt}
+.preview-paper td,.preview-paper th{font-size:10pt;padding:7px}
+tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand">
+<div class="logo">
+<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+<path d="M11 29C12 15 21 9 33 7C33 20 27 29 15 29" fill="#d8ef9b"/>
+<path d="M8 34L26 15" stroke="white" stroke-width="3" stroke-linecap="round"/>
+<path d="M13 24C5 22 4 15 5 11C12 12 17 16 17 20" fill="#8fc591"/>
+</svg>
+</div>인증미리
+</div>
+<div class="navlabel">농가 신청 준비</div>
+<nav class="nav">
+<button data-page="home" class="active" onclick="go('home')"><span class="navicon">⌂</span>홈</button>
+<button data-page="guide" onclick="go('guide')"><span class="navicon">☷</span>준비물 안내</button>
+<button data-page="check" onclick="go('check')"><span class="navicon">✓</span>내 서류 점검</button>
+<button data-page="preview" onclick="go('preview')"><span class="navicon">▤</span>신청서 미리보기</button>
+<button data-page="backup" onclick="go('backup')"><span class="navicon">⇩</span>내 자료 관리</button>
+</nav>
+<div class="sidebottom">
+<span class="tag">벼 · 신규 신청</span>
+<p>로그인 없이 이용할 수 있습니다.<br>입력 자료는 자동 저장되지 않습니다.</p>
+<button class="btn outline tiny" onclick="saveSource()">앱 소스코드 저장</button>
+<p>인증미리 MVP 1.0</p>
+</div>
+</aside>
+<main class="main">
+<header class="top">
+<b id="bread">홈</b>
+<div class="actions">
+<button class="btn outline tiny" onclick="restoreFile()">자료 불러오기</button>
+<button class="btn soft tiny" onclick="backupData()">작성 내용 저장</button>
+</div>
+</header>
+<div class="content">
+<section id="home" class="page active">
+<div class="hero">
+<svg class="landscape" viewBox="0 0 560 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle cx="419" cy="92" r="53" fill="#f2e5a0" opacity=".9"/>
+<path d="M0 203Q77 126 159 169T307 154Q391 91 560 153V340H0" fill="#55885a"/>
+<path d="M0 231Q103 155 198 196T405 168Q493 135 560 161V340H0" fill="#76a368"/>
+<path d="M0 255Q147 193 292 211T560 191V340H0" fill="#aec477"/>
+<path d="M0 287Q200 220 560 229V340H0" fill="#93b55f"/>
+<g stroke="#d3dc8b" stroke-width="7" fill="none" opacity=".8">
+<path d="M315 222L89 340"/><path d="M358 222L254 340"/><path d="M401 222L421 340"/><path d="M443 222L560 331"/>
+<path d="M0 309Q197 253 560 262"/><path d="M0 335Q271 287 560 297"/>
+</g>
+<g transform="translate(345 161)">
+<path d="M0 27L27 4L56 27V60H0" fill="#f4e7c7"/>
+<path d="M-8 28L27 -1L64 28Z" fill="#365a3b"/>
+<path d="M21 60V37H36V60" fill="#8d734e"/>
+<rect x="5" y="34" width="10" height="11" fill="#8faeab"/>
+</g>
+<g stroke="#dce8a8" stroke-width="3" fill="none" opacity=".8">
+<path d="M240 73Q253 60 266 73Q280 60 293 73"/>
+<path d="M310 44Q319 35 328 44Q337 35 346 44"/>
+</g>
+</svg>
+<div class="hero-text">
+<div class="hero-label">GAP · 농산물우수관리인증</div>
+<h1>우리 농가의<br>GAP 신청 준비</h1>
+<p>무엇을 준비해야 할지 막막하셨나요?<br>빠진 서류부터 신청서 작성까지, 미리 확인하세요.</p>
+<button class="btn light" onclick="go('check')">내 서류 점검하기　→</button>
+</div>
+</div>
+<div class="section-head">
+<h2>어디부터 시작할까요?</h2>
+<span class="tag">로그인 없이 이용</span>
+</div>
+<div class="grid2">
+<div class="card feature">
+<span class="feature-number">01</span>
+<div class="feature-icon">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 7H14L17 10H28V26H5Z"/><path d="M5 14H28M10 18H22M10 22H18"/></svg>
+</div>
+<h3>준비물 자료 모아보기</h3>
+<p>처음 신청하는 농가를 위한 준비 안내와 작성 양식을 확인하세요.</p>
+<button class="btn outline" onclick="go('guide')">준비물 보기　→</button>
+</div>
+<div class="card feature">
+<span class="feature-number">02</span>
+<div class="feature-icon">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="13" r="9"/><path d="M20 20L28 28M9 13L12 16L18 10"/></svg>
+</div>
+<h3>내 서류 점검하기</h3>
+<p>농가 기본정보와 위해요소관리계획서에서 빠진 내용과 다른 값을 찾아드립니다.</p>
+<button class="btn" onclick="go('check')">서류 점검 시작　→</button>
+</div>
+</div>
+<div class="demo">
+<div><h3>먼저 예시 자료로 체험해 보세요</h3><p>가상 농가의 서류에서 누락을 찾고 보완하는 과정을 확인할 수 있습니다.</p></div>
+<button class="btn" onclick="demoStart()">▷ 예시 자료 시연하기</button>
+</div>
+<div class="section-head"><h2>신청 준비는 이렇게 진행됩니다</h2></div>
+<div class="card steps">
+<div class="step"><i>1</i>준비물 확인</div><span class="arrow">→</span>
+<div class="step"><i>2</i>서류 첨부</div><span class="arrow">→</span>
+<div class="step"><i>3</i>점검 및 보완</div><span class="arrow">→</span>
+<div class="step"><i>4</i>신청서 출력</div>
+</div>
+<div class="notice">현재 벼를 재배하는 개별 농가 1곳, 필지 1곳의 신규 신청을 지원합니다. 인증 가능 여부를 판정하거나 인증기관에 자동 접수하는 서비스가 아닙니다.</div>
+</section>
+<section id="guide" class="page">
+<div class="page-head">
+<div class="eyebrow">STEP 01 · 준비 안내</div>
+<h2>처음 신청하는 농가라면</h2>
+<p>신청 전에 아래 내용을 준비해 주세요.</p>
+</div>
+<div class="card">
+<div class="guide-item"><div class="n">1</div><div><h3>신청 시기 확인</h3><p>수확 및 출하 계획에 맞춰 심사에 필요한 기간을 고려하세요. 구체적인 신청 시기와 현장 심사 일정은 선택한 인증기관에 미리 문의하세요.</p></div></div>
+<div class="guide-item"><div class="n">2</div><div><h3>농가 기본정보 준비</h3><p>신청인 성명, 생년월일, 주소, 전화번호, 재배지 소재지와 신청일을 준비하세요.</p></div></div>
+<div class="guide-item"><div class="n">3</div><div><h3>벼 생산계획 작성</h3><p>재배품목, 품종, 재배면적(㎡), 예상 생산량(톤)을 확인하세요.</p></div></div>
+<div class="guide-item"><div class="n">4</div><div><h3>위해요소관리계획서 준비</h3><p>종자, 토양, 용수, 비료, 농약, 수확과 수확 후 관리 등 실제 농가에서 수행하는 관리 내용을 정리하세요.</p></div></div>
+<div class="guide-item"><div class="n">5</div><div><h3>교육 및 증빙자료 확인</h3><p>GAP 교육 이수 내역과 필요한 증빙자료를 확인하세요. 이 버전에서는 교육 이수 여부와 증빙서류의 진위를 자동 검사하지 않습니다.</p></div></div>
+</div>
+<div class="section-head"><h2>작성용 양식 내려받기</h2></div>
+<div class="card">
+<div class="download-row"><div><b>농가 기본정보</b><p>신청인 정보 및 벼 생산계획 작성용</p></div><div class="actions"><button class="btn outline tiny" onclick="template('farm','txt')">TXT</button><button class="btn soft tiny" onclick="template('farm','docx')">DOCX</button></div></div>
+<div class="download-row"><div><b>위해요소관리계획서</b><p>관리 항목 9가지 작성용</p></div><div class="actions"><button class="btn outline tiny" onclick="template('plan','txt')">TXT</button><button class="btn soft tiny" onclick="template('plan','docx')">DOCX</button></div></div>
+</div>
+<div class="section-head"><h2>시연용 예시 자료</h2></div>
+<div class="card">
+<div class="download-row"><div><b>01. 농가 기본정보</b><p>가상 농가 김인증 · 삼광 · 12,000㎡</p></div><button class="btn outline tiny" onclick="sampleFile('farm',false)">DOCX 받기</button></div>
+<div class="download-row"><div><b>02. 위해요소관리계획서 — 미비</b><p>수확 후 관리 항목이 비어 있습니다.</p></div><button class="btn outline tiny" onclick="sampleFile('plan',false)">DOCX 받기</button></div>
+<div class="download-row"><div><b>03. 위해요소관리계획서 — 보완</b><p>수확 후 관리 내용을 추가한 자료입니다.</p></div><button class="btn outline tiny" onclick="sampleFile('plan',true)">DOCX 받기</button></div>
+<div class="bottom-actions"><button class="btn soft" onclick="sampleZip()">예시 3종 ZIP 받기</button></div>
+</div>
+<div class="notice warn">이 앱의 양식은 사전 점검을 위한 자체 양식입니다. 공식 제출 서식 및 최신 신청 요건은 <a href="https://www.gap.go.kr/" target="_blank" rel="noopener noreferrer">GAP 정보서비스</a> 또는 인증기관을 통해 확인하세요.</div>
+<div class="bottom-actions"><button class="btn" onclick="go('check')">기본정보 입력 및 서류 점검　→</button></div>
+</section>
+<section id="check" class="page">
+<div class="page-head">
+<div class="eyebrow">STEP 02 · 서류 점검</div>
+<h2>내 서류 점검하기</h2>
+<p>작성한 서류를 첨부하거나 항목을 직접 입력해 주세요.</p>
+</div>
+<div class="card progress-card">
+<div class="progress-count" id="score">0<span> / 2</span></div>
+<div class="grow">
+<b id="progressTitle">서류를 준비해 주세요.</b>
+<div class="bar"><div id="bar" class="bar-inner"></div></div>
+<div class="muted" id="progressText" aria-live="polite">농가 기본정보와 위해요소관리계획서가 필요합니다.</div>
+</div>
+<button class="btn outline tiny" onclick="demoStart()">예시 자료 체험</button>
+</div>
+<div id="demoTools" class="demo" hidden style="margin:0 0 18px">
+<div><b>가상 농가 시연 모드</b><p id="demoHint">수확 후 관리 항목을 보완해 보세요.</p></div>
+<div class="actions">
+<button class="btn tiny" onclick="demoFix()">① 보완 자료 적용</button>
+<button class="btn outline tiny" onclick="demoMismatch()">② 이름 변경</button>
+<button class="btn outline tiny" onclick="demoRestore()">③ 이름 복원</button>
+</div>
+</div>
+<div class="grid2">
+<div class="card">
+<div class="between"><h3>농가 기본정보</h3><span class="tag gray" id="farmStatus">미입력</span></div>
+<div class="drop" id="farmDrop">
+<div class="upload-icon">⇧</div>
+<b>파일 선택 또는 끌어다 놓기</b>
+<small>DOCX · TXT · 텍스트 PDF</small>
+<button class="btn outline tiny" onclick="pick('farm')">파일 선택</button>
+<div class="file-name" id="farmFile"></div>
+</div>
+<div id="farmIssues" class="issue-list empty"></div>
+<div class="actions">
+<button class="btn soft tiny" onclick="editFields('farm')">직접 입력하기</button>
+<button class="btn outline tiny" onclick="clearPart('farm')">비우기</button>
+</div>
+<details id="farmDetails"><summary>읽어 온 항목 보기 및 수정</summary><div id="farmFields"></div></details>
+</div>
+<div class="card">
+<div class="between"><h3>위해요소관리계획서</h3><span class="tag gray" id="planStatus">미입력</span></div>
+<div class="drop" id="planDrop">
+<div class="upload-icon">⇧</div>
+<b>파일 선택 또는 끌어다 놓기</b>
+<small>DOCX · TXT · 텍스트 PDF</small>
+<button class="btn outline tiny" onclick="pick('plan')">파일 선택</button>
+<div class="file-name" id="planFile"></div>
+</div>
+<div id="planIssues" class="issue-list empty"></div>
+<div class="actions">
+<button class="btn soft tiny" onclick="editFields('plan')">직접 입력하기</button>
+<button class="btn outline tiny" onclick="copyShared()">기본정보 가져오기</button>
+<button class="btn outline tiny" onclick="clearPart('plan')">비우기</button>
+</div>
+<details id="planDetails"><summary>읽어 온 항목 보기 및 수정</summary><div id="planFields"></div></details>
+</div>
+</div>
+<div class="notice">파일당 최대 10MB입니다. 제공된 양식의 항목명을 사용해 주세요. 새 파일을 넣으면 해당 종류의 기존 자료가 교체됩니다. PDF는 인터넷 연결이 필요하며 사진·스캔 PDF·HWP는 지원하지 않습니다.</div>
+<div class="card compare">
+<div class="between"><h3>서류 간 일치 여부</h3><span class="tag gray" id="matchBadge">확인 대기</span></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>점검 항목</th><th>농가 기본정보</th><th>관리계획서</th><th>결과</th></tr></thead>
+<tbody id="compareBody"></tbody>
+</table>
+</div>
+<div id="finalMessage" class="notice warn" aria-live="polite"></div>
+<div class="bottom-actions">
+<button class="btn outline" onclick="backupData()">작성 내용 저장</button>
+<button class="btn" id="previewBtn" disabled onclick="go('preview')">신청서 미리보기　→</button>
+</div>
+</div>
+</section>
+<section id="preview" class="page">
+<div class="page-head no-print">
+<div class="eyebrow">STEP 03 · 최종 확인</div>
+<h2>신청서 미리보기</h2>
+<p>입력한 내용이 실제 농가 정보와 일치하는지 확인해 주세요.</p>
+</div>
+<div class="notice warn no-print">검토용 초안입니다. 공식 제출 서식이 아니므로 인증기관의 최신 서식으로 옮겨 작성하고 서명 및 접수를 직접 진행하세요.</div>
+<div class="bottom-actions no-print" style="margin-bottom:25px">
+<button class="btn outline" onclick="go('check')">← 다시 수정하기</button>
+<button class="btn soft" onclick="outputDocx()">DOCX 다운로드</button>
+<button class="btn" onclick="printPDF()">PDF 저장 / 인쇄</button>
+</div>
+<div id="papers"></div>
+</section>
+<section id="backup" class="page">
+<div class="page-head">
+<div class="eyebrow">MY DATA</div>
+<h2>내 자료 관리</h2>
+<p>계정에 의존하지 않고 프로그램과 작성 자료를 직접 보관하세요.</p>
+</div>
+<div class="grid2">
+<div class="card">
+<div class="feature-icon">⇩</div>
+<h3>작성 자료 백업</h3>
+<p class="muted" style="margin:10px 0 20px">점검 중인 농가 정보와 계획서 내용을 JSON 파일로 저장합니다. 다른 컴퓨터에서도 불러올 수 있습니다.</p>
+<button class="btn" onclick="backupData()">작성 자료 저장</button>
+</div>
+<div class="card">
+<div class="feature-icon">⇧</div>
+<h3>기존 자료 불러오기</h3>
+<p class="muted" style="margin:10px 0 20px">이전에 저장한 인증미리 JSON 파일을 선택해 작업을 이어서 진행하세요.</p>
+<button class="btn outline" onclick="restoreFile()">백업 파일 선택</button>
+</div>
+<div class="card">
+<div class="feature-icon">⌘</div>
+<h3>프로그램 자체 보관</h3>
+<p class="muted" style="margin:10px 0 20px">이 웹 앱의 HTML 소스코드를 저장합니다. 작성 중인 농가 정보는 포함하지 않습니다.</p>
+<button class="btn" onclick="saveSource()">인증미리 HTML 저장</button>
+</div>
+<div class="card">
+<div class="feature-icon">↺</div>
+<h3>새 농가 시작</h3>
+<p class="muted" style="margin:10px 0 20px">화면의 모든 입력 정보를 지우고 처음부터 다시 시작합니다.</p>
+<button class="btn danger" onclick="resetAll()">전체 초기화</button>
+</div>
+</div>
+<div class="notice warn">
+<b>개인정보 보호 안내</b><br>
+입력 자료는 이 앱의 서버로 전송하지 않으며 브라우저 메모리에서 처리합니다. 창을 닫거나 새로고침하면 저장하지 않은 자료가 사라집니다. 백업 파일에는 개인정보가 포함될 수 있으며 암호화되지 않으므로 안전한 곳에 보관하세요. PDF 읽기 기능은 외부 PDF.js 라이브러리를 불러옵니다.
+</div>
+</section>
+<footer class="foot">인증미리 · 벼 GAP 신규 신청 사전점검 서비스<br>본 서비스는 인증기관의 심사와 판정을 대체하지 않습니다.</footer>
+</div>
+</main>
+</div>
+<input hidden type="file" id="farmInput" accept=".docx,.txt,.pdf">
+<input hidden type="file" id="planInput" accept=".docx,.txt,.pdf">
+<input hidden type="file" id="restoreInput" accept=".json">
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const originalSource='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const names={home:'홈',guide:'준비물 안내',check:'내 서류 점검',preview:'신청서 미리보기',backup:'내 자료 관리'};
+const kinds=['farm','plan'];
+const shared=['name','plot','crop'];
+const labels={name:'신청인 성명',birth:'생년월일',phone:'전화번호',address:'주소',plot:'재배지 소재지',crop:'재배품목',variety:'품종',area:'재배면적(㎡)',amount:'생산계획량(톤)',date:'신청서 작성일',seed:'종자 및 묘목 선정',soil:'토양 및 용수 관리',nutrition:'비료 및 양분 관리',pest:'농약 및 병해충 관리',harvest:'수확 작업 및 도구 관리',post:'수확 후 관리',equipment:'농업용 기계 및 장비 관리',waste:'농업폐기물 및 오염물질 관리',record:'교육 및 기록 관리'};
+const keys={
+ farm:['name','birth','phone','address','plot','crop','variety','area','amount','date'],
+ plan:['name','plot','crop','seed','soil','nutrition','pest','harvest','post','equipment','waste','record']
+};
+const aliases={
+ name:['성명','신청인','신청인 이름','농가명','신청인 성명'],
+ birth:['생년월일','출생일'],phone:['전화번호','휴대전화','휴대폰','연락처'],
+ address:['주소','거주지 주소','신청인 주소'],
+ plot:['재배지','재배지 주소','재배지 소재지','생산지 소재지','생산지','농지 소재지','필지 소재지'],
+ crop:['품목','재배품목','재배 품목','작물명'],variety:['품종','벼 품종','품종명'],
+ area:['면적','재배면적','재배면적(㎡)','면적(㎡)','재배면적(m2)'],
+ amount:['생산계획량','예상 생산량','생산량','생산계획량(톤)','예상생산량(톤)','생산량(톤)'],
+ date:['작성일','신청일','신청 연월일','신청서 작성일'],
+ seed:['종자 관리','종자 및 묘목 선정'],soil:['토양 및 용수 관리','토양·용수 관리'],
+ nutrition:['비료 및 양분 관리','비료 관리'],pest:['농약 및 병해충 관리','농약 관리'],
+ harvest:['수확 작업 및 도구 관리','수확 관리'],post:['수확 후 관리','수확후관리','수확 후 관리 시설'],
+ equipment:['농업용 기계 및 장비 관리','기계 및 장비 관리'],
+ waste:['농업폐기물 및 오염물질 관리','폐기물 관리'],record:['교육 및 기록 관리','기록 관리']
+};
+const placeholders={name:'예: 김인증',birth:'1981-04-18',phone:'010-0000-0000',address:'신청인 주소',plot:'읍·면·동 및 지번까지 입력',crop:'벼',variety:'예: 삼광',area:'예: 12,000',amount:'예: 6.4',date:'2026-05-11',post:'예: 수확 후 건조·보관 장소 및 관리 방법'};
+const farmSample={name:'김인증',birth:'1981-04-18',phone:'010-0000-0000',address:'전남 나주시 예시로 12',plot:'전남 나주시 예시리 101',crop:'벼',variety:'삼광',area:'12,000',amount:'6.4',date:'2026-05-11'};
+const planSample={name:'김인증',plot:'전남 나주시 예시리 101',crop:'벼',seed:'종자 구입 내역과 품종을 기록하고 보관함.',soil:'토양과 농업용수의 관리 내역을 기록함.',nutrition:'비료 구입 및 사용 내역을 영농일지에 기록함.',pest:'등록 농약의 사용 기준을 확인하고 방제 이력을 기록함.',harvest:'수확 전 작업 도구와 수확 장비의 청결 상태를 확인함.',post:'',equipment:'농기계와 사용 장비의 점검 및 청소 기록을 보관함.',waste:'영농 폐기물은 분리 보관하고 지정된 방법으로 배출함.',record:'교육 이수 및 영농작업 기록을 정리하여 보관함.'};
+const completedPost='예시 RPC에서 건조 및 보관하며, 입고일과 보관 내역을 기록함.';
+const blank=k=>Object.fromEntries(keys[k].map(key=>[key,'']));
+let state={farm:blank('farm'),plan:blank('plan')};
+let touched={farm:false,plan:false};
+let filenames={farm:'',plan:''};
+let demo=false,ready=false,dirty=false,toastTimeout;
+let version={farm:0,plan:0};
+let busy={farm:false,plan:false};
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function clean(v){return String(v??'').trim().normalize('NFC').replace(/\s+/g,' ')}
+function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').hidden=true,4500)}
+function go(page){
+ if(page==='preview'){
+  validate();
+  if(!ready){notify('누락 및 불일치 항목을 먼저 확인해 주세요.');page='check'}
+  else renderPreview();
+ }
+ document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===page));
+ document.querySelectorAll('.nav button').forEach(el=>el.classList.toggle('active',el.dataset.page===page));
+ $('bread').textContent=names[page];
+ document.body.classList.toggle('print-ready',page==='preview'&&ready);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderFields(){
+ for(const k of kinds){
+  $(k+'Fields').innerHTML=keys[k].map(key=>{
+   const id=k+'_'+key;
+   const long=k==='plan'&&!shared.includes(key);
+   const ph=esc(placeholders[key]||'실제 관리 내용을 작성해 주세요.');
+   const field=long?`<textarea id="${id}" maxlength="3000" placeholder="${ph}" aria-describedby="${id}_error"></textarea>`:`<input id="${id}" maxlength="300" type="text" placeholder="${ph}" aria-describedby="${id}_error">`;
+   return `<div class="field"><label for="${id}">${esc(labels[key])} *</label>${field}<span class="error" id="${id}_error"></span></div>`;
+  }).join('');
+  for(const key of keys[k]){
+   const el=$(k+'_'+key);
+   el.addEventListener('input',()=>{
+    state[k][key]=el.value;touched[k]=true;dirty=true;
+    version[k]++;busy[k]=false;validate();
+   });
+  }
+ }
+}
+function sync(){
+ for(const k of kinds){
+  for(const key of keys[k])$(k+'_'+key).value=state[k][key]||'';
+  $(k+'File').textContent=filenames[k];
+ }
+ $('demoTools').hidden=!demo;
+ validate();
+}
+function editFields(k){touched[k]=true;$(k+'Details').open=true;validate();$(k+'_'+keys[k][0]).focus()}
+function validDate(v){
+ const m=v.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/);
+ if(!m)return false;
+ const y=+m[1],mo=+m[2],d=+m[3],dt=new Date(Date.UTC(y,mo-1,d));
+ return y>=1900&&dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d;
+}
+function fieldError(key,value){
+ const v=clean(value);
+ if(!v||/^[-—_]+$/.test(v))return '내용을 입력해 주세요.';
+ if(['birth','date'].includes(key)&&!validDate(v))return '실제 날짜를 YYYY-MM-DD 형식으로 입력하세요.';
+ if(key==='phone'&&!/^\d{9,11}$/.test(v.replace(/[\s()-]/g,'')))return '전화번호 형식을 확인하세요.';
+ if(['area','amount'].includes(key)){
+  const x=Number(v.replace(/,/g,''));
+  if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(v)||!Number.isFinite(x)||x<=0)return '0보다 큰 숫자를 입력하세요.';
+ }
+ return '';
+}
+function validate(){
+ let count=0,missing=[],diff=[];
+ for(const k of kinds){
+  let issues=[];
+  for(const key of keys[k]){
+   const err=fieldError(key,state[k][key]);
+   const id=k+'_'+key;
+   $(id).classList.toggle('invalid',touched[k]&&!!err);
+   $(id).setAttribute('aria-invalid',String(touched[k]&&!!err));
+   $(id+'_error').textContent=touched[k]?err:'';
+   if(err)issues.push({key,err});
+  }
+  const good=!issues.length&&!busy[k];
+  if(good)count++;
+  const st=$(k+'Status'),box=$(k+'Issues');
+  st.className='tag '+(busy[k]?'gray':good?'':touched[k]?'warn':'gray');
+  st.textContent=busy[k]?'읽는 중':good?'✓ 항목 확인':touched[k]?'보완 필요':'미입력';
+  box.className='issue-list '+(busy[k]?'empty':good?'good':touched[k]?'':'empty');
+  if(busy[k])box.textContent='첨부 파일을 읽고 있습니다.';
+  else if(good)box.textContent='✓ 모든 점검 항목이 작성되었습니다.';
+  else if(!touched[k])box.textContent='파일을 첨부하거나 직접 입력해 주세요.';
+  else{
+   box.innerHTML=issues.map(x=>`<div>• ${esc(labels[x.key])} : ${esc(x.err)}</div>`).join('');
+   missing.push(...issues.map(x=>labels[x.key]));
+  }
+ }
+ $('score').innerHTML=count+'<span> / 2</span>';
+ $('bar').style.width=(count*50)+'%';
+ let matched=0;
+ $('compareBody').innerHTML=shared.map(key=>{
+  const a=clean(state.farm[key]),b=clean(state.plan[key]);
+  const result=!a||!b?'확인 대기':a===b?'일치':'불일치';
+  if(result==='불일치')diff.push(labels[key]);
+  if(result==='일치')matched++;
+  return `<tr><td><b>${esc(labels[key])}</b></td><td>${esc(a||'—')}</td><td>${esc(b||'—')}</td><td class="${result==='일치'?'ok':result==='불일치'?'bad':'muted'}">${result}</td></tr>`;
+ }).join('');
+ const unsupported=kinds.some(k=>clean(state[k].crop)&&clean(state[k].crop)!=='벼');
+ ready=count===2&&matched===3&&!unsupported&&!busy.farm&&!busy.plan;
+ $('matchBadge').textContent=diff.length?'불일치 '+diff.length+'건':matched===3?'✓ 모두 일치':'확인 대기';
+ $('matchBadge').className='tag '+(diff.length?'warn':matched===3?'':'gray');
+ $('progressTitle').textContent=ready?'사전 점검을 완료했습니다.':diff.length?'서류 간 불일치가 있습니다.':unsupported?'지원 품목을 확인하세요.':count===1?'한 가지 서류의 보완이 필요합니다.':'서류를 확인해 주세요.';
+ $('progressText').textContent=ready?'신청서 미리보기와 출력이 가능합니다.':busy.farm||busy.plan?'첨부 서류를 읽는 중입니다.':diff.length?diff.join(', ')+' 값이 서로 다릅니다.':unsupported?'현재는 벼만 지원합니다.':missing.length?'누락 또는 형식 오류 '+missing.length+'개를 확인하세요.':'두 가지 서류를 준비해 주세요.';
+ const reasons=[];
+ if(busy.farm||busy.plan)reasons.push('파일을 읽고 있습니다.');
+ if(count<2)reasons.push('두 서류의 필수 항목을 모두 작성해 주세요.');
+ if(diff.length)reasons.push(diff.join(', ')+' 정보가 다릅니다. 원본을 확인해 수정하세요.');
+ if(unsupported)reasons.push('현재 재배품목은 벼만 지원합니다.');
+ $('finalMessage').className='notice '+(ready?'':'warn');
+ $('finalMessage').textContent=ready?'✓ 입력 항목과 서류 간 일치 여부를 확인했습니다. 출력할 수 있습니다.':'출력 잠금 · '+reasons.join(' ');
+ $('previewBtn').disabled=!ready;
+ if(!ready){document.body.classList.remove('print-ready');$('papers').innerHTML=''}
+ if(demo)$('demoHint').textContent=ready?'점검 완료! 미리보기를 열거나 이름 변경을 시험하세요.':diff.length?'서류 간 이름이 다르면 출력이 잠깁니다. 이름을 복원해 보세요.':'수확 후 관리 항목을 보완해 보세요.';
+}
+function hasData(){return kinds.some(k=>keys[k].some(key=>clean(state[k][key])))}
+function cancelReading(k){version[k]++;busy[k]=false}
+function clearPart(k){
+ if(keys[k].some(key=>clean(state[k][key]))&&!confirm('이 서류의 입력 내용을 지울까요?'))return;
+ cancelReading(k);state[k]=blank(k);filenames[k]='';touched[k]=false;demo=false;dirty=true;sync();
+}
+function copyShared(){
+ if(!shared.every(key=>clean(state.farm[key])))return notify('기본정보의 신청인, 재배지, 품목을 먼저 입력하세요.');
+ if(shared.some(key=>clean(state.plan[key]))&&!confirm('관리계획서의 신청인·재배지·품목을 기본정보로 교체할까요? 원본과 일치하는지 확인하세요.'))return;
+ cancelReading('plan');for(const key of shared)state.plan[key]=state.farm[key];
+ touched.plan=true;dirty=true;sync();$('planDetails').open=true;
+}
+function resetAll(){
+ if(!confirm('전체 입력 내용을 지울까요? 저장하지 않은 내용은 복구할 수 없습니다.'))return;
+ for(const k of kinds){cancelReading(k);state[k]=blank(k);touched[k]=false;filenames[k]='';$(k+'Details').open=false}
+ demo=false;dirty=false;sync();go('home');
+}
+function demoStart(){
+ if(hasData()&&!confirm('현재 내용을 가상 농가 자료로 교체할까요? 실제 자료는 먼저 저장해 주세요.'))return;
+ kinds.forEach(cancelReading);state={farm:{...farmSample},plan:{...planSample}};
+ touched={farm:true,plan:true};filenames={farm:'01_농가_기본정보.docx',plan:'02_위해요소관리계획서_미비.docx'};
+ demo=true;dirty=false;sync();go('check');notify('수확 후 관리 항목이 누락된 예시입니다.');
+}
+function demoFix(){if(!demo)return;state.plan.post=completedPost;filenames.plan='03_위해요소관리계획서_보완.docx';sync();notify('수확 후 관리 내용을 보완했습니다.')}
+function demoMismatch(){if(!demo)return;state.farm.name='김들녘';sync();notify('신청인 불일치가 발견되었습니다.')}
+function demoRestore(){if(!demo)return;state.farm.name=state.plan.name;sync();notify('신청인 이름을 복원했습니다.')}
+function download(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function saveSource(){download(new Blob([originalSource],{type:'text/html;charset=utf-8'}),'인증미리_MVP_1.0.html')}
+function backupData(){
+ if(!hasData())return notify('저장할 내용이 없습니다.');
+ const data={app:'인증미리',version:1,savedAt:new Date().toISOString(),farm:state.farm,plan:state.plan};
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'인증미리_작성자료_'+new Date().toISOString().slice(0,10)+'.json');
+ dirty=false;notify('백업 다운로드를 요청했습니다. 저장 위치를 확인하세요.');
+}
+function restoreFile(){$('restoreInput').value='';$('restoreInput').click()}
+$('restoreInput').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(file.size>2*1024*1024)throw Error();
+  const d=JSON.parse(await file.text());
+  if(d.app!=='인증미리'||d.version!==1)throw Error();
+  const restored={farm:blank('farm'),plan:blank('plan')};
+  for(const k of kinds)for(const key of keys[k]){
+   if(typeof d[k]?.[key]!=='string'||d[k][key].length>3000)throw Error();
+   restored[k][key]=d[k][key];
+  }
+  if(hasData()&&!confirm('현재 작성 자료를 백업 자료로 교체할까요?'))return;
+  kinds.forEach(cancelReading);state=restored;touched={farm:true,plan:true};filenames={farm:file.name,plan:file.name};
+  demo=false;dirty=false;sync();go('check');notify('저장된 자료를 불러왔습니다.');
+ }catch{notify('유효한 인증미리 백업 파일을 선택해 주세요.')}
+});
+window.addEventListener('beforeunload',e=>{if(dirty&&hasData()){e.preventDefault();e.returnValue=''}});
+const encoder=new TextEncoder(),decoder=new TextDecoder();
+function bytes(s){return encoder.encode(s)}
+function concat(parts){const out=new Uint8Array(parts.reduce((n,a)=>n+a.length,0));let p=0;for(const a of parts){out.set(a,p);p+=a.length}return out}
+function le(v,n){const a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=(v>>>(i*8))&255;return a}
+const u16=v=>le(v,2),u32=v=>le(v,4);
+const crcTable=Array.from({length:256},(_,x)=>{for(let j=0;j<8;j++)x=x&1?0xedb88320^(x>>>1):x>>>1;return x>>>0});
+function crc32(data){let c=0xffffffff;for(const b of data)c=(c>>>8)^crcTable[(c^b)&255];return(c^0xffffffff)>>>0}
+function zip(files){
+ const body=[],central=[];let pos=0;
+ for(const [name,raw] of files){
+  const n=bytes(name),d=typeof raw==='string'?bytes(raw):raw,c=crc32(d);
+  const common=concat([u16(20),u16(0x800),u16(0),u16(0),u16(33),u32(c),u32(d.length),u32(d.length),u16(n.length),u16(0)]);
+  const head=concat([u32(0x04034b50),common,n]);
+  body.push(head,d);
+  central.push(concat([u32(0x02014b50),u16(20),common,u16(0),u16(0),u16(0),u32(0),u32(pos),n]));
+  pos+=head.length+d.length;
+ }
+ const dir=concat(central);
+ return concat([...body,dir,u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(dir.length),u32(pos),u16(0)]);
+}
+function xml(v){return esc(String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''))}
+function paragraph(text,style=''){
+ const title=style==='title',heading=style==='head';
+ const size=title?34:heading?26:21;
+ const props=`<w:pPr><w:spacing w:before="${heading?220:40}" w:after="95"/>${title?'<w:jc w:val="center"/>':''}</w:pPr>`;
+ const runs=String(text).split('\n').map((s,i)=>`<w:r><w:rPr><w:rFonts w:ascii="Arial" w:eastAsia="Malgun Gothic"/><w:sz w:val="${size}"/>${title||heading?'<w:b/><w:color w:val="225A3A"/>':''}</w:rPr>${i?'<w:br/>':''}<w:t xml:space="preserve">${xml(s)}</w:t></w:r>`).join('');
+ return `<w:p>${props}${runs}</w:p>`;
+}
+function makeDocx(content){
+ const main=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${content}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1100" w:bottom="1100" w:left="1150" w:right="1150" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const types=`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+ const rels=`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+ return zip([['[Content_Types].xml',types],['_rels/.rels',rels],['word/document.xml',main]]);
+}
+const docType='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const docTitle=k=>k==='farm'?'농가 기본정보':'위해요소관리계획서';
+function lines(k,data){return keys[k].map(key=>labels[key]+' : '+(data[key]||''))}
+function singleDoc(k,data,sample=false){
+ let content=paragraph(docTitle(k),'title')+paragraph(sample?'인증미리 · 가상 농가 시연용':'인증미리 · 사전점검용 자체 양식');
+ content+=lines(k,data).map(x=>paragraph(x)).join('');
+ return makeDocx(content);
+}
+function template(k,format){
+ const title='인증미리_'+docTitle(k)+'_작성양식';
+ if(format==='txt')download(new Blob(['\uFEFF'+docTitle(k)+'\n'+lines(k,blank(k)).join('\n')],{type:'text/plain;charset=utf-8'}),title+'.txt');
+ else download(new Blob([singleDoc(k,blank(k))],{type:docType}),title+'.docx');
+}
+function sampleEntry(k,complete){
+ const name=k==='farm'?'01_농가_기본정보.docx':complete?'03_위해요소관리계획서_보완.docx':'02_위해요소관리계획서_미비.docx';
+ const data=k==='farm'?farmSample:{...planSample,post:complete?completedPost:''};
+ return [name,singleDoc(k,data,true)];
+}
+function sampleFile(k,complete){const [n,b]=sampleEntry(k,complete);download(new Blob([b],{type:docType}),n)}
+function sampleZip(){download(new Blob([zip([sampleEntry('farm',false),sampleEntry('plan',false),sampleEntry('plan',true)])],{type:'application/zip'}),'인증미리_시연자료_3종.zip')}
+async function readDocx(file){
+ const a=new Uint8Array(await file.arrayBuffer()),v=new DataView(a.buffer);
+ const r16=i=>v.getUint16(i,true),r32=i=>v.getUint32(i,true);
+ let end=-1;
+ for(let i=a.length-22;i>=Math.max(0,a.length-65557);i--)if(r32(i)===0x06054b50){end=i;break}
+ if(end<0)throw Error('정상적인 DOCX 문서가 아닙니다.');
+ let p=r32(end+16),num=r16(end+10);
+ if(num>2000)throw Error('문서 구조가 너무 복잡합니다.');
+ for(let i=0;i<num;i++){
+  if(r32(p)!==0x02014b50)throw Error('DOCX 구조를 확인해 주세요.');
+  const method=r16(p+10),size=r32(p+20),outSize=r32(p+24),nameLen=r16(p+28),extra=r16(p+30),comment=r16(p+32),local=r32(p+42);
+  const name=decoder.decode(a.slice(p+46,p+46+nameLen));
+  if(name==='word/document.xml'){
+   if(outSize>12*1024*1024)throw Error('문서 본문이 너무 큽니다.');
+   const start=local+30+r16(local+26)+r16(local+28);
+   if(start+size>a.length)throw Error('손상된 문서입니다.');
+   let data=a.slice(start,start+size);
+   if(method===8){
+    if(typeof DecompressionStream==='undefined')throw Error('최신 Chrome 또는 Edge에서 열어 주세요.');
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const reader=stream.getReader(),chunks=[];let total=0;
+    while(true){
+     const {done,value}=await reader.read();if(done)break;
+     total+=value.length;
+     if(total>12*1024*1024){await reader.cancel();throw Error('문서 본문이 너무 큽니다.')}
+     chunks.push(value);
+    }
+    data=concat(chunks);
+   }else if(method!==0)throw Error('지원하지 않는 압축 형식입니다.');
+   if(data.length!==outSize||crc32(data)!==r32(p+16))throw Error('문서가 손상되었습니다.');
+   const doc=new DOMParser().parseFromString(decoder.decode(data),'application/xml');
+   if(doc.getElementsByTagName('parsererror').length)throw Error('DOCX 본문을 읽을 수 없습니다.');
+   const all=(node,tag)=>Array.from(node.getElementsByTagNameNS('*',tag));
+   const text=node=>all(node,'t').map(t=>t.textContent).join('').trim();
+   const body=all(doc,'body')[0];if(!body)throw Error('문서 본문이 없습니다.');
+   const result=[];
+   for(const el of body.children){
+    if(el.localName==='p')result.push(text(el));
+    else if(el.localName==='tbl'){
+     for(const row of all(el,'tr')){
+      const cells=Array.from(row.children).filter(c=>c.localName==='tc').map(text);
+      if(cells.length>=2){
+       for(let c=0;c<cells.length;c+=2)result.push(cells[c]+' : '+(cells[c+1]||''));
+      }else result.push(cells.join(' '));
+     }
+    }else for(const part of all(el,'p'))result.push(text(part));
+   }
+   return result.join('\n');
+  }
+  p+=46+nameLen+extra+comment;
+ }
+ throw Error('DOCX 본문이 없습니다.');
+}
+let pdfLib;
+async function readPDF(file){
+ try{
+  if(!pdfLib){
+   const root='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+   pdfLib=await import(root+'pdf.min.mjs');
+   pdfLib.GlobalWorkerOptions.workerSrc=root+'pdf.worker.min.mjs';
+  }
+  const pdf=await pdfLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
+  try{
+   if(pdf.numPages>30)throw Error('30쪽 이하의 문서를 사용하세요.');
+   const result=[];
+   for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i),content=await page.getTextContent(),rows=[];
+    for(const item of content.items){
+     if(!item.str)continue;
+     const y=item.transform[5],x=item.transform[4];
+     let row=rows.find(r=>Math.abs(r.y-y)<3);
+     if(!row){row={y,cells:[]};rows.push(row)}
+     row.cells.push({x,text:item.str});
+    }
+    rows.sort((a,b)=>b.y-a.y);
+    for(const row of rows)result.push(row.cells.sort((a,b)=>a.x-b.x).map(c=>c.text).join(' '));
+   }
+   const text=result.join('\n');
+   if(text.trim().length<10)throw Error('스캔한 PDF는 읽을 수 없습니다.');
+   return text;
+  }finally{await pdf.destroy()}
+ }catch(e){throw Error('PDF 읽기 실패: '+(e.message||'인터넷 연결 및 텍스트 PDF 여부를 확인하세요.'))}
+}
+function compact(s){return s.replace(/\s+/g,'').normalize('NFC')}
+function parseFields(k,text){
+ const result=blank(k);
+ const lookup=new Map();
+ for(const key of keys[k])for(const a of [...(aliases[key]||[]),labels[key]])lookup.set(compact(a),key);
+ const sorted=[...lookup.keys()].sort((a,b)=>b.length-a.length);
+ let found=0;
+ const recognized=new Set();
+ for(let line of text.split(/\r?\n/)){
+  line=line.trim().replace(/^[•●○□※\-]\s*/,'').replace(/^\d+[.)]\s*/,'');
+  if(!line)continue;
+  const m=line.match(/^(.{1,45}?)\s*[:：=]\s*(.*)$/);
+  let key='',value='';
+  if(m){key=lookup.get(compact(m[1]));value=m[2].trim()}
+  if(!key){
+   for(const label of sorted){
+    const re=new RegExp('^'+Array.from(label).map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*')+'\\s+(.+)$');
+    const match=line.match(re);
+    if(match){key=lookup.get(label);value=match[1].trim();break}
+   }
+  }
+  if(!key)continue;
+  if(key==='area')value=value.replace(/\s*(?:㎡|m²|m2)$/i,'');
+  if(key==='amount')value=value.replace(/\s*(?:톤|ton|t)$/i,'');
+  if(key==='crop'&&k==='farm'){
+   const crop=value.match(/^벼\s*\(([^)]+)\)$/);
+   if(crop){value='벼';if(!result.variety)result.variety=crop[1]}
+  }
+  if(recognized.has(key)&&clean(result[key])&&clean(value)&&clean(result[key])!==clean(value))throw Error(labels[key]+' 항목이 서로 다른 값으로 중복되어 있습니다.');
+  if(!recognized.has(key))found++;
+  recognized.add(key);
+  if(value||!result[key])result[key]=value.slice(0,3000);
+ }
+ const specific=[...recognized].some(key=>!shared.includes(key));
+ if(!found||!specific)throw Error('서류 종류 또는 항목명을 확인하세요. 준비물 안내의 작성 양식을 사용하면 정확하게 읽을 수 있습니다.');
+ return result;
+}
+function pick(k){$(k+'Input').value='';$(k+'Input').click()}
+async function importFile(k,file){
+ if(!file)return;
+ if(file.size>10*1024*1024)return notify('10MB 이하의 파일을 선택하세요.');
+ const ext=file.name.split('.').pop().toLowerCase();
+ if(!['docx','txt','pdf'].includes(ext))return notify('DOCX, TXT, 텍스트 PDF만 지원합니다.');
+ if(keys[k].some(key=>clean(state[k][key]))&&!confirm(docTitle(k)+' 자료를 새 파일로 교체할까요?'))return;
+ const ticket=++version[k];busy[k]=true;validate();
+ try{
+  let text;
+  if(ext==='docx')text=await readDocx(file);
+  else if(ext==='pdf')text=await readPDF(file);
+  else{
+   const data=await file.arrayBuffer();
+   try{text=new TextDecoder('utf-8',{fatal:true}).decode(data)}
+   catch{text=new TextDecoder('euc-kr').decode(data)}
+  }
+  if(ticket!==version[k])return;
+  const parsed=parseFields(k,text);
+  state[k]=parsed;touched[k]=true;filenames[k]=file.name;
+  busy[k]=false;dirty=true;demo=false;sync();$(k+'Details').open=true;
+  notify('자료를 읽었습니다. 추출한 항목을 확인해 주세요.');
+ }catch(e){
+  if(ticket!==version[k])return;
+  busy[k]=false;validate();notify(e.message||'파일을 읽을 수 없습니다.');
+ }
+}
+for(const k of kinds){
+ $(k+'Input').addEventListener('change',e=>importFile(k,e.target.files[0]));
+ const drop=$(k+'Drop');
+ drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});
+ drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));
+ drop.addEventListener('drop',e=>{
+  e.preventDefault();drop.classList.remove('drag');
+  if(e.dataTransfer.files.length!==1)return notify('서류마다 파일 한 개씩 첨부해 주세요.');
+  importFile(k,e.dataTransfer.files[0]);
+ });
+}
+function displayValue(k,key){
+ let value=state[k][key].trim();
+ if(key==='area')value+=' ㎡';
+ if(key==='amount')value+=' 톤';
+ return value;
+}
+function tableHTML(k,list){
+ return '<table><tbody>'+list.map(key=>`<tr><th>${esc(labels[key])}</th><td>${esc(displayValue(k,key))}</td></tr>`).join('')+'</tbody></table>';
+}
+function renderPreview(){
+ if(!ready)return;
+ $('papers').innerHTML=`
+ <article class="preview-paper">
+ <div class="between"><span class="tag">인증미리 · 검토용 초안</span><small>01 / 02</small></div>
+ <h2>농산물우수관리인증 신규 신청서</h2>
+ <p class="paper-note">개별 농가 · 벼 · 신규 신청 준비용</p>
+ <h3>1. 신청인 정보</h3>
+ ${tableHTML('farm',['name','birth','phone','address'])}
+ <h3>2. 생산지 및 생산계획</h3>
+ ${tableHTML('farm',['plot','crop','variety','area','amount'])}
+ <div class="signature">작성일 : ${esc(state.farm.date)}<br>신청인 : ${esc(state.farm.name)}　(서명 또는 인)</div>
+ <p class="paper-note">공식 제출 서식이 아닙니다. 관할 인증기관의 최신 서식을 확인하세요.</p>
+ </article>
+ <article class="preview-paper">
+ <div class="between"><span class="tag">인증미리 · 검토용 초안</span><small>02 / 02</small></div>
+ <h2>위해요소관리계획서</h2>
+ ${tableHTML('plan',shared)}
+ <h3>관리 항목별 작성 내용</h3>
+ ${tableHTML('plan',keys.plan.slice(3))}
+ <div class="signature">작성자 : ${esc(state.plan.name)}　(서명 또는 인)</div>
+ <p class="paper-note">내용의 적정성 및 실제 이행 여부는 별도 검토가 필요합니다.</p>
+ </article>`;
+}
+function outputDocx(){
+ validate();if(!ready)return notify('출력 조건을 확인하세요.');
+ const p=paragraph;
+ const fieldLines=(k,list)=>list.map(key=>p(labels[key]+' : '+displayValue(k,key))).join('');
+ let body=p('농산물우수관리인증 신규 신청서','title')+p('인증미리 · 검토용 초안 / 공식 제출 서식 아님');
+ body+=p('1. 신청인 정보','head')+fieldLines('farm',['name','birth','phone','address']);
+ body+=p('2. 생산지 및 생산계획','head')+fieldLines('farm',['plot','crop','variety','area','amount']);
+ body+=p('신청서 작성일 : '+state.farm.date)+p('신청인 : '+state.farm.name+'    (서명 또는 인)');
+ body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+ body+=p('위해요소관리계획서','title')+p('인증미리 · 검토용 초안 / 공식 제출 서식 아님');
+ body+=fieldLines('plan',shared)+p('관리 항목별 작성 내용','head')+fieldLines('plan',keys.plan.slice(3));
+ body+=p('작성자 : '+state.plan.name+'    (서명 또는 인)');
+ download(new Blob([makeDocx(body)],{type:docType}),'인증미리_GAP신청서_관리계획서_검토용.docx');
+}
+function printPDF(){
+ validate();if(!ready)return notify('출력 조건을 확인하세요.');
+ renderPreview();document.body.classList.add('print-ready');
+ window.print();
+}
+renderFields();sync();
+</script>
+</body>
+</html>
